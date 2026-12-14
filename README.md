@@ -1,142 +1,240 @@
-# API Hielos del Maipo
- 
+# Sistema de Gestión de Entregas - Hielos del Maipo
+
 ## Descripción
- 
-En este proyecto desarrollé una API REST para gestionar solicitudes de pedidos de Hielos del Maipo.
- 
-La API permite crear, consultar, actualizar y eliminar solicitudes. La información se almacena en una base de datos MySQL.
- 
+
+En este proyecto desarrollé una API RESTful como parte de la Evaluación Sumativa Unidad 3 de Desarrollo Backend.
+
+La solución permite gestionar solicitudes de pedido y programaciones de entrega para el caso Hielos del Maipo. Además, incorporé un sistema de historial de modificaciones que registra automáticamente las reprogramaciones realizadas sobre las entregas.
+
+El objetivo fue evolucionar la API desarrollada en unidades anteriores, reutilizando la base de datos, el framework Laravel y la arquitectura existente.
+
+---
+
 ## Tecnologías utilizadas
- 
-Para desarrollar el proyecto utilicé:
- 
-- PHP
-- Laravel
+
+Durante el desarrollo utilicé las siguientes tecnologías:
+
+- PHP 8.3
+- Laravel 13
 - MySQL
 - XAMPP
 - Composer
 - Visual Studio Code
 - Thunder Client
 - Git
- 
+- GitHub
+
+---
+
+## Requisitos
+
+Para ejecutar el proyecto se requiere:
+
+- PHP 8.3 o superior
+- Composer
+- MySQL
+- XAMPP
+- Navegador web
+- Visual Studio Code (opcional)
+
+---
+
 ## Instalación
- 
-Para ejecutar el proyecto se deben seguir estos pasos:
- 
-1. Clonar el repositorio:
- 
+
+### 1. Clonar el repositorio
+
 ```bash
 git clone URL_DEL_REPOSITORIO
 ```
- 
-2. Entrar a la carpeta del proyecto:
- 
+
+### 2. Ingresar al proyecto
+
 ```bash
 cd hielos-del-maipo-api
 ```
- 
-3. Instalar las dependencias:
- 
+
+### 3. Instalar dependencias
+
 ```bash
 composer install
 ```
- 
-4. Copiar el archivo de configuración:
- 
-```powershell
-Copy-Item .env.example .env
-```
- 
-5. Generar la clave de Laravel:
- 
-```bash
-php artisan key:generate
-```
- 
-6. Crear en MySQL una base de datos llamada:
- 
-```text
-hielos_del_maipo
-```
- 
-7. Configurar la conexión con la base de datos en el archivo `.env`.
- 
-8. Ejecutar las migraciones:
- 
+
+### 4. Configurar variables de entorno
+
+Crear o configurar el archivo `.env` con los datos de conexión a MySQL.
+
+### 5. Ejecutar migraciones
+
 ```bash
 php artisan migrate
 ```
- 
-9. Iniciar el servidor:
- 
+
+### 6. Iniciar servidor
+
 ```bash
 php artisan serve
 ```
- 
-## Endpoints
- 
-La URL base que utilicé para probar la API fue:
- 
-```text
-http://127.0.0.1:8000/api
-```
- 
-Los endpoints implementados son:
- 
-- `GET /solicitud-pedidos`: consultar todas las solicitudes.
-- `GET /solicitud-pedidos/{id}`: consultar una solicitud específica.
-- `POST /solicitud-pedidos`: crear una nueva solicitud.
-- `PUT /solicitud-pedidos/{id}`: actualizar una solicitud.
-- `DELETE /solicitud-pedidos/{id}`: eliminar una solicitud.
- 
-## Funcionalidades
- 
-En este proyecto implementé:
- 
-- CRUD completo de solicitudes.
-- Validación de los datos recibidos.
-- Respuestas en formato JSON.
-- Persistencia de datos en MySQL.
-- Paginación de cinco registros.
-- Manejo de códigos de estado HTTP.
- 
-## Seguridad
- 
-Para proteger las credenciales, utilicé el archivo `.env`, el cual está excluido del repositorio mediante `.gitignore`.
- 
-También dejé disponible el archivo `.env.example` para mostrar la configuración necesaria sin exponer contraseñas ni información sensible.
- 
-## Dificultades encontradas
- 
-Durante el desarrollo tuve algunas dificultades con:
- 
-- La configuración inicial de Laravel y MySQL.
-- La conexión con la base de datos.
-- Los errores de validación.
-- La implementación de la paginación.
-- La protección de las credenciales.
- 
-Estas dificultades fueron solucionadas mediante pruebas, revisión de la configuración y corrección del código.
- 
-## Aspectos pendientes
- 
-Antes de implementar esta solución en un entorno real, considero necesario confirmar con Hielos del Maipo:
- 
-- Los datos reales que se deben registrar de los clientes.
-- Los tipos y cantidades de productos.
-- Los estados permitidos para los pedidos.
-- Los usuarios y permisos del sistema.
-- El proceso real de entrega de los pedidos.
 
-## Uso de Inteligencia Artificial
- 
-Durante el desarrollo de este proyecto utilicé Microsoft Copilot como herramienta de apoyo para estudiar, comprender conceptos, organizar el trabajo, revisar instrucciones y detectar posibles errores.
- 
-También lo utilicé como orientación para elaborar la documentación. Sin embargo, revisé, ejecuté y comprobé personalmente el código, las configuraciones, las pruebas y los resultados obtenidos.
- 
+---
+
+## Base de datos
+
+La base de datos utilizada es:
+
+```text
+hielos_del_maipo
+```
+
+Las entidades principales implementadas son:
+
+### SolicitudPedido
+
+Permite registrar solicitudes de clientes.
+
+Campos principales:
+
+- cliente
+- cantidad
+- fecha_requerida
+- estado
+- observaciones
+
+### ProgramacionEntrega
+
+Permite gestionar las entregas asociadas a una solicitud.
+
+Campos principales:
+
+- solicitud_pedido_id
+- fecha_entrega
+- franja_horaria
+- estado
+- observacion
+
+### HistorialProgramacion
+
+Permite registrar los cambios realizados a una programación de entrega.
+
+Campos principales:
+
+- programacion_entrega_id
+- fecha_anterior
+- fecha_nueva
+- franja_anterior
+- franja_nueva
+- motivo
+- fecha_modificacion
+
+---
+
+## Funcionalidades implementadas
+
+Durante esta evaluación implementé:
+
+- CRUD completo para SolicitudPedido.
+- CRUD completo para ProgramacionEntrega.
+- Persistencia de datos mediante MySQL.
+- Relaciones entre entidades utilizando Eloquent ORM.
+- Validaciones de datos en solicitudes HTTP.
+- Registro automático de historial de reprogramaciones.
+- Transacciones mediante DB::transaction().
+- Paginación de resultados.
+- Respuestas JSON para comunicación RESTful.
+- Manejo de errores y validación de registros inexistentes.
+
+---
+
+## Endpoints principales
+
+### Solicitudes de Pedido
+
+```http
+GET /api/solicitudes-pedidos
+POST /api/solicitudes-pedidos
+GET /api/solicitudes-pedidos/{id}
+PUT /api/solicitudes-pedidos/{id}
+DELETE /api/solicitudes-pedidos/{id}
+```
+
+### Programaciones de Entrega
+
+```http
+GET /api/programaciones-entrega
+POST /api/programaciones-entrega
+GET /api/programaciones-entrega/{id}
+PUT /api/programaciones-entrega/{id}
+DELETE /api/programaciones-entrega/{id}
+```
+
+---
+
+## Evidencias desarrolladas
+
+Durante el desarrollo generé evidencia de:
+
+- Creación de modelos.
+- Creación de migraciones.
+- Relaciones Eloquent.
+- Ejecución de migraciones.
+- Creación de registros.
+- Consulta de registros.
+- Actualización de registros.
+- Eliminación de registros.
+- Pruebas de errores.
+- Historial automático de reprogramaciones.
+- Optimización mediante paginación.
+
+---
+
+## Problemas encontrados y soluciones
+
+### Problema 1
+
+Inicialmente Laravel no lograba conectarse a MySQL.
+
+### Solución
+
+Inicié correctamente el servicio MySQL desde XAMPP y validé la configuración del archivo `.env`.
+
+### Problema 2
+
+Se produjo un error 404 al intentar actualizar una programación.
+
+### Solución
+
+Verifiqué los identificadores existentes y corregí la URL utilizando el ID correcto retornado por la API.
+
+### Problema 3
+
+Las migraciones generaban errores debido a una estructura incompleta.
+
+### Solución
+
+Reestructuré las clases de migración utilizando el formato correcto de Laravel y ejecuté nuevamente las migraciones.
+
+---
+
+## Mejoras futuras
+
+Entre las mejoras que podrían incorporarse en versiones posteriores se encuentran:
+
+- Implementar Swagger/OpenAPI completo.
+- Incorporar autenticación con Laravel Sanctum.
+- Agregar filtros por fecha y estado.
+- Implementar reportes de entregas.
+- Incorporar dashboard administrativo.
+- Implementar notificaciones automáticas para cambios de programación.
+
+---
+
 ## Autor
- 
-**Hernán Lepilaf Yáñez**
- 
-Evaluación Sumativa Unidad 1 
-Desarrollo Backend
+
+Desarrollado por:
+
+**Hernán Lepilaf**
+
+Evaluación Sumativa Unidad 3  
+Asignatura: Desarrollo Backend  
+Instituto San Sebastián
+
+Año 2026
